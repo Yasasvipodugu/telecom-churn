@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telecom Churn Driver Discovery & Persona Profiler</title>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Sidebar Navigation -->
+  <aside class="app-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">
+        <i class="fas fa-chart-network"></i>
+      </div>
+      <div>
+        <div class="brand-title">Telecom Churn</div>
+        <div class="brand-sub">ML Persona Profiler</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Core Navigation</div>
+      <a class="nav-link active" data-target="home"><i class="fas fa-home"></i> Home</a>
+      <a class="nav-link" data-target="overview"><i class="fas fa-book-open"></i> Project Overview</a>
+      <a class="nav-link" data-target="dataset"><i class="fas fa-database"></i> Dataset Overview</a>
+      
+      <div class="nav-section-title">Analytics & Machine Learning</div>
+      <a class="nav-link" data-target="eda"><i class="fas fa-chart-pie"></i> EDA Dashboard</a>
+      <a class="nav-link" data-target="drivers"><i class="fas fa-sitemap"></i> Churn Drivers</a>
+      <a class="nav-link" data-target="model"><i class="fas fa-tree"></i> Decision Tree Model</a>
+      <a class="nav-link" data-target="personas"><i class="fas fa-users-viewfinder"></i> Persona Profiler</a>
+      <a class="nav-link" data-target="predictor"><i class="fas fa-calculator"></i> Churn Predictor</a>
+
+      <div class="nav-section-title">Evaluation & Strategy</div>
+      <a class="nav-link" data-target="performance"><i class="fas fa-bullseye"></i> Model Performance</a>
+      <a class="nav-link" data-target="recommendations"><i class="fas fa-lightbulb"></i> Business Actions</a>
+      <a class="nav-link" data-target="risk-dashboard"><i class="fas fa-filter"></i> Churn Risk Dashboard</a>
+      <a class="nav-link" data-target="methodology"><i class="fas fa-diagram-project"></i> Methodology</a>
+      <a class="nav-link" data-target="findings"><i class="fas fa-clipboard-check"></i> Project Findings</a>
+      <a class="nav-link" data-target="conclusion"><i class="fas fa-flag-checkered"></i> Conclusion</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-badge">
+        <span class="status-dot"></span>
+        <span>Decision Tree Model Active (7,043 Records)</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Stream -->
+  <main class="app-main">
+    <!-- Sticky Topbar -->
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button id="btn-mobile-menu" class="btn-icon" aria-label="Toggle Navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+        <span class="breadcrumb-tag"><i class="fas fa-microchip"></i> Supervised Decision Tree Pipeline</span>
+      </div>
+      <div class="topbar-right">
+        <div class="academic-badge">
+          <span class="status-dot"></span>
+          <span>IBM Telco Benchmark Cohort</span>
+        </div>
+        <button class="btn-primary quick-cta" data-target="predictor">
+          <i class="fas fa-bolt"></i> Predict Customer
+        </button>
+      </div>
+    </header>
+
+    <div class="content-wrapper">
+      
+      <!-- ===================================================================
+           SECTION 1: HOME PAGE
+           =================================================================== -->
+      <section id="home" class="page-section">
+        <div class="hero-card">
+          <div class="hero-meta-badge">
+            <i class="fas fa-graduation-cap"></i> Academic Data Science & Machine Learning Project
+          </div>
+          <h1 class="hero-title">
+            Telecom Churn Driver Discovery & <span>Persona Profiler</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            Customer Churn Analysis, Driver Discovery and Persona Profiling
+          </h2>
+          <p class="hero-description">
+            A comprehensive, interactive analytics platform evaluating customer churn dynamics using the authentic <strong>IBM Telco Customer Churn dataset</strong> (7,043 subscriber records). Discover key drivers of customer attrition, explore data-driven behavioral personas, evaluate an interpretable <strong>Decision Tree Classifier</strong>, and perform real-time subscriber risk predictions with actionable retention playbooks.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn-primary quick-cta" data-target="eda">
+              <i class="fas fa-chart-line"></i> Explore Dashboard
+            </button>
+            <button class="btn-primary quick-cta" data-target="predictor" style="background: linear-gradient(135deg, var(--secondary), #4f46e5);">
+              <i class="fas fa-user-check"></i> Analyze Customer
+            </button>
+            <button class="btn-outline quick-cta" data-target="drivers">
+              <i class="fas fa-tree"></i> View Insights
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Stat Counters -->
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Total Subscribers</span>
+              <div class="stat-icon"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="stat-value mono">7,043</div>
+            <div class="stat-subtext">Telco customer benchmark dataset</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Overall Churn Rate</span>
+              <div class="stat-icon"><i class="fas fa-user-minus"></i></div>
+            </div>
+            <div class="stat-value mono" style="color: var(--danger);">26.54%</div>
+            <div class="stat-subtext">1,869 churned vs 5,174 retained</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Model Test Accuracy</span>
+              <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+            </div>
+            <div class="stat-value mono" style="color: var(--success);">79.84%</div>
+            <div class="stat-subtext">Decision Tree Classifier (Depth=5)</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Model ROC-AUC</span>
+              <div class="stat-icon"><i class="fas fa-chart-area"></i></div>
+            </div>
+            <div class="stat-value mono" style="color: var(--text-highlight);">0.8281</div>
+            <div class="stat-subtext">Distinguishes churn vs retention</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: PROJECT OVERVIEW
+           =================================================================== -->
+      <section id="overview" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-book-open"></i> Context & Objectives</div>
+          <h2 class="section-title">Project Overview</h2>
+          <p class="section-subtitle">Understanding customer attrition economics, business problem formulation, and supervised machine learning methodology.</p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-question-circle"></i></div>
+              <h3 class="info-card-title">What is Customer Churn?</h3>
+            </div>
+            <p>
+              Customer churn (or customer attrition) refers to the percentage of subscribers who terminate their service contracts or discontinue subscriptions with a telecom service provider during a given time frame.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              In contract-based and recurring subscription models, reducing churn is the single most critical factor in sustaining long-term top-line revenue and profitability.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-balance-scale"></i></div>
+              <h3 class="info-card-title">Why Churn is Vital in Telecom</h3>
+            </div>
+            <p>
+              Acquiring a new telecom subscriber is <strong>5 to 7 times more expensive</strong> than retaining an existing customer due to steep customer acquisition costs (CAC) such as advertising, hardware subsidies, and technician installation.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              Even a modest 5% reduction in customer churn can increase telecom operating profit margins by 25% to 85% by extending customer lifetime value (LTV).
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+              <h3 class="info-card-title">The Business Problem</h3>
+            </div>
+            <p>
+              Telecom operators frequently operate reactively—engaging customers only after they contact customer care to cancel. By then, the cancellation decision is already finalized.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              The challenge is to identify <em>leading risk indicators</em> early in the customer lifecycle, allowing proactive retention campaigns before customers experience churn fatigue.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-bullseye"></i></div>
+              <h3 class="info-card-title">Project Objectives</h3>
+            </div>
+            <ul>
+              <li>Perform end-to-end Exploratory Data Analysis (EDA) on 7,043 subscriber records.</li>
+              <li>Discover key empirical churn drivers using Gini feature importance.</li>
+              <li>Train an interpretable, white-box Decision Tree Classifier for transparent decision rules.</li>
+              <li>Develop actionable behavioral customer personas for segmented retention.</li>
+              <li>Deliver an interactive prediction engine and dynamic risk dashboard for decision support.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-microchip"></i></div>
+              <h3 class="info-card-title">Machine Learning Approach</h3>
+            </div>
+            <p>
+              Unlike complex black-box ensemble methods, this project deliberately employs an <strong>interpretable Decision Tree Classifier</strong>.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              Decision trees generate clear, human-understandable `IF-THEN` conditional rules that business executives and frontline customer service agents can directly inspect, audit, and operationalize without machine learning opacity.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-chart-line-up"></i></div>
+              <h3 class="info-card-title">Expected Business Benefits</h3>
+            </div>
+            <ul>
+              <li><strong>Proactive Outreach:</strong> Engage at-risk subscribers 30–60 days before contract expiry.</li>
+              <li><strong>Targeted Retention Spending:</strong> Allocate promotional discounts exclusively to vulnerable, high-value cohorts.</li>
+              <li><strong>Reduced Waste:</strong> Prevent over-discounting loyal customers who are already stable.</li>
+              <li><strong>Optimized Onboarding:</strong> Streamline initial 90-day onboarding to mitigate early lifecycle attrition.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: DATASET OVERVIEW
+           =================================================================== -->
+      <section id="dataset" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-database"></i> Data Architecture</div>
+          <h2 class="section-title">Dataset Overview</h2>
+          <p class="section-subtitle">Structural breakdown of the 7,043 IBM Telco Customer Churn dataset records, feature taxonomy, and data cleaning methodology.</p>
+        </div>
+
+        <!-- 5 Core Dashboard KPI Cards -->
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Total Customers</span>
+              <div class="stat-icon"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="stat-value mono">7,043</div>
+            <div class="stat-subtext">Complete subscriber benchmark sample</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Total Features</span>
+              <div class="stat-icon"><i class="fas fa-columns"></i></div>
+            </div>
+            <div class="stat-value mono">21</div>
+            <div class="stat-subtext">20 predictors + 1 target variable</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Churned Customers</span>
+              <div class="stat-icon"><i class="fas fa-user-times"></i></div>
+            </div>
+            <div class="stat-value mono" style="color: var(--danger);">1,869</div>
+            <div class="stat-subtext">Subscribers who left the provider</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Retained Customers</span>
+              <div class="stat-icon"><i class="fas fa-user-shield"></i></div>
+            </div>
+            <div class="stat-value mono" style="color: var(--success);">5,174</div>
+            <div class="stat-subtext">Active continuing subscribers</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>Overall Churn Rate</span>
+              <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+            </div>
+            <div class="stat-value mono" style="color: var(--warning);">26.54%</div>
+            <div class="stat-subtext">Baseline population attrition rate</div>
+          </div>
+        </div>
+
+        <!-- Feature Categorization Explanation -->
+        <div class="overview-grid" style="margin-bottom: 2rem;">
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-calculator"></i></div>
+              <h3 class="info-card-title">Numerical Variables (3)</h3>
+            </div>
+            <p>Quantitative continuous measurements reflecting subscriber lifecycle and financial volume:</p>
+            <ul>
+              <li><code>tenure</code>: Total number of months the customer has been subscribed (Range: 0 to 72 months, Mean: 32.37 mos, Median: 29.0 mos).</li>
+              <li><code>MonthlyCharges</code>: Current monthly invoice amount billed to the customer (Range: $18.25 to $118.75, Mean: $64.76).</li>
+              <li><code>TotalCharges</code>: Cumulative lifetime amount charged (Range: $18.80 to $8,684.80, Mean: $2,279.73).</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-tags"></i></div>
+              <h3 class="info-card-title">Categorical & Demographic Variables (4)</h3>
+            </div>
+            <p>Customer demographic background attributes:</p>
+            <ul>
+              <li><code>gender</code>: Female (49.5%) / Male (50.5%).</li>
+              <li><code>SeniorCitizen</code>: Binary indicator for customers aged 65 and above (16.2% Seniors).</li>
+              <li><code>Partner</code>: Whether the subscriber has a spouse/partner (48.3% Yes).</li>
+              <li><code>Dependents</code>: Whether the subscriber lives with dependents/children (29.9% Yes).</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-server"></i></div>
+              <h3 class="info-card-title">Customer Service-Related Variables (9)</h3>
+            </div>
+            <p>Active telecom subscriptions and security/utility add-on products:</p>
+            <ul>
+              <li><code>PhoneService</code> & <code>MultipleLines</code>: Landline phone connectivity.</li>
+              <li><code>InternetService</code>: DSL (34.4%), Fiber optic (44.0%), or No Internet (21.6%).</li>
+              <li><code>OnlineSecurity</code> & <code>OnlineBackup</code>: Cybersecurity and cloud data backup utilities.</li>
+              <li><code>DeviceProtection</code> & <code>TechSupport</code>: Hardware insurance and technical helpdesk.</li>
+              <li><code>StreamingTV</code> & <code>StreamingMovies</code>: Digital entertainment packages.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+              <h3 class="info-card-title">Billing & Target Variables (5)</h3>
+            </div>
+            <p>Contractual commitment terms, billing channels, and primary target label:</p>
+            <ul>
+              <li><code>Contract</code>: Month-to-month (55.0%), One year (20.9%), Two year (24.1%).</li>
+              <li><code>PaperlessBilling</code>: Electronic statement delivery (59.2% Yes).</li>
+              <li><code>PaymentMethod</code>: Electronic check (33.6%), Mailed check (22.9%), Bank transfer (21.9%), Credit card (21.6%).</li>
+              <li><code>Churn</code> (Target Variable): Binary ground truth (<code>Yes</code> [26.54%] vs <code>No</code> [73.46%]).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Sample Dataset Explorer -->
+        <div class="table-card">
+          <div class="table-header-bar">
+            <div>
+              <h3 class="info-card-title">Sample Dataset Preview (Interactive Records)</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Showing authentic records from the Telco Customer Churn dataset</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <input type="text" id="dataset-search" placeholder="Search by ID, contract, payment..." style="padding: 0.45rem 0.75rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.8rem;">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Gender</th>
+                  <th>Senior</th>
+                  <th>Tenure</th>
+                  <th>Phone</th>
+                  <th>Internet</th>
+                  <th>Security</th>
+                  <th>Support</th>
+                  <th>Contract</th>
+                  <th>Payment</th>
+                  <th>Monthly</th>
+                  <th>Churn</th>
+                </tr>
+              </thead>
+              <tbody id="dataset-explorer-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: EXPLORATORY DATA ANALYSIS (EDA)
+           =================================================================== -->
+      <section id="eda" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-chart-pie"></i> Empirical Patterns</div>
+          <h2 class="section-title">Exploratory Data Analysis</h2>
+          <p class="section-subtitle">10 interactive statistical visualizations with tailored business interpretations examining key drivers across 7,043 subscriber accounts.</p>
+        </div>
+
+        <div class="charts-grid-2col">
+          
+          <!-- 1. Overall Churn Distribution -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">1. Overall Churn Distribution</div>
+              <span class="chart-tag">Target Variable</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-distribution"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> 26.54% (1,869 of 7,043) of subscribers churned. This 1-in-4 attrition rate generates significant revenue drag, underscoring the critical need for proactive, data-driven retention workflows.
+            </div>
+          </div>
+
+          <!-- 2. Churn by Contract Type -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">2. Churn by Contract Type</div>
+              <span class="chart-tag">Primary Driver</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-contract"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Month-to-month contracts demonstrate a 42.71% churn rate due to zero commitment friction, compared to 11.27% for 1-year and 2.83% for 2-year contracts. Long-term contracts serve as powerful retention anchors.
+            </div>
+          </div>
+
+          <!-- 3. Churn by Internet Service -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">3. Churn by Internet Service</div>
+              <span class="chart-tag">Product Tier</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-internet"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Fiber optic subscribers exhibit the highest attrition (41.89%) vs DSL (18.96%) and No Internet (7.40%). High price points and sensitive bandwidth expectations make fiber users particularly prone to churn when facing friction.
+            </div>
+          </div>
+
+          <!-- 4. Churn by Tenure -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">4. Churn by Tenure Cohorts</div>
+              <span class="chart-tag">Customer Lifecycle</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-tenure"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Over 55.5% of total churn occurs in Year 1 (47.44% first-year churn rate). As customer tenure exceeds 36 months, churn drops sustainably below 17%, highlighting the massive ROI of successful onboarding.
+            </div>
+          </div>
+
+          <!-- 5. Churn by Monthly Charges -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">5. Churn by Monthly Charges</div>
+              <span class="chart-tag">Pricing Sensitivity</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-monthly-charges"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Churn risk triples as monthly invoices rise: customers paying >$85/mo churn at 38.83%, compared to only 10.82% for basic tier (<$35/mo) accounts. High charges trigger active comparison shopping.
+            </div>
+          </div>
+
+          <!-- 6. Churn by Payment Method -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">6. Churn by Payment Method</div>
+              <span class="chart-tag">Billing Friction</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-payment"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Electronic check users show 45.29% churn. In contrast, automated billing via Credit Card (15.24%) or Bank Transfer (16.71%) cuts churn by nearly two-thirds by removing monthly payment friction.
+            </div>
+          </div>
+
+          <!-- 7. Churn by Technical Support -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">7. Churn by Technical Support</div>
+              <span class="chart-tag">Support Engagement</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-tech-support"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Lack of Technical Support increases churn to 41.64%. Equipping subscribers with tech support reduces churn to 15.17%, proving that responsive customer assistance acts as a major retention driver.
+            </div>
+          </div>
+
+          <!-- 8. Churn by Online Security -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">8. Churn by Online Security</div>
+              <span class="chart-tag">Security Add-on</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-security"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Online security add-ons lower customer churn from 41.77% down to 14.61%. Bundling digital security creates ecosystem stickiness and raises competitor switching barriers.
+            </div>
+          </div>
+
+          <!-- 9. Churn by Senior Citizen -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">9. Churn by Senior Citizen Status</div>
+              <span class="chart-tag">Demographics</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-senior"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Senior citizens experience 41.68% churn versus 23.61% for non-seniors. This vulnerability is driven by fixed-income sensitivity, invoice complexity, and unassisted digital portals.
+            </div>
+          </div>
+
+          <!-- 10. Churn by Partner and Dependents -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">10. Churn by Household Structure</div>
+              <span class="chart-tag">Account Multi-User</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-family"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Business Interpretation:</strong> Solo subscribers (no partner/dependents) churn at 34.24%, whereas family accounts (partner & dependents) churn at only 14.24%. Multi-user household inertia substantially shields accounts from churn.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: CHURN DRIVER ANALYSIS
+           =================================================================== -->
+      <section id="drivers" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-sitemap"></i> Feature Importances</div>
+          <h2 class="section-title">Churn Driver Analysis</h2>
+          <p class="section-subtitle">Quantifying the relative Gini importance of predictor variables and understanding the critical distinction between association and causality.</p>
+        </div>
+
+        <div class="drivers-container">
+          <!-- Feature Importance Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">Gini Feature Importance Ranking</div>
+              <span class="chart-tag">Decision Tree Feature Weights</span>
+            </div>
+            <div class="chart-body" style="height: 380px;">
+              <canvas id="chart-feature-importance"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>Key Finding:</strong> <code>Contract_Month-to-month</code> accounts for <strong>51.75%</strong> of the total tree split purity gain, followed by <code>InternetService_Fiber optic</code> (<strong>16.44%</strong>) and <code>tenure</code> (<strong>15.50%</strong>). Together, these top 3 drivers explain over 83.6% of predictive variation.
+            </div>
+          </div>
+
+          <!-- Causal vs Association Notice & Top Drivers -->
+          <div class="tree-visualizer-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--warning-light); color: var(--warning);"><i class="fas fa-shield-virus"></i></div>
+              <h3 class="info-card-title">Association vs. Causality</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">
+              <strong>Methodological Clarification:</strong> While statistical models reveal strong <em>associations</em> (e.g. Electronic check users having 45.3% churn), paying by electronic check may not directly <em>cause</em> churn; rather, it often reflects uncommitted or cash-flow sensitive subscribers. Telecom interventions must address root pain points (e.g. invoice transparency, auto-pay incentives) rather than treating indicators as isolated causes.
+            </p>
+
+            <h4 class="persona-section-title">Top 4 Churn Drivers Summary</h4>
+            <div class="drivers-list">
+              <div class="driver-item">
+                <div class="driver-icon high"><i class="fas fa-calendar-times"></i></div>
+                <div class="driver-content">
+                  <div class="driver-name">Month-to-Month Contract <span class="driver-impact">51.75% Gini Importance</span></div>
+                  <div class="driver-desc">Allows effortless monthly cancellation without financial or switching penalty.</div>
+                </div>
+              </div>
+
+              <div class="driver-item">
+                <div class="driver-icon high"><i class="fas fa-bolt"></i></div>
+                <div class="driver-content">
+                  <div class="driver-name">Fiber Optic Internet Plan <span class="driver-impact">16.44% Gini Importance</span></div>
+                  <div class="driver-desc">High monthly price points create acute sensitivity to service interruptions.</div>
+                </div>
+              </div>
+
+              <div class="driver-item">
+                <div class="driver-icon high"><i class="fas fa-user-clock"></i></div>
+                <div class="driver-content">
+                  <div class="driver-name">Customer Tenure Lifecycle <span class="driver-impact">15.50% Gini Importance</span></div>
+                  <div class="driver-desc">Early onboarding period (0-12 months) accounts for over 55.5% of all churn events.</div>
+                </div>
+              </div>
+
+              <div class="driver-item">
+                <div class="driver-icon medium"><i class="fas fa-dollar-sign"></i></div>
+                <div class="driver-content">
+                  <div class="driver-name">Monthly Invoice Amount <span class="driver-impact">3.85% Gini Importance</span></div>
+                  <div class="driver-desc">Charges >$85/month trigger active comparison shopping and price fatigue.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 6: DECISION TREE MODEL
+           =================================================================== -->
+      <section id="model" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-tree"></i> White-Box Model Structure</div>
+          <h2 class="section-title">Decision Tree Model & Rules</h2>
+          <p class="section-subtitle">Visual hierarchy and human-interpretable conditional logic extracted directly from the trained Scikit-Learn model.</p>
+        </div>
+
+        <div class="drivers-container">
+          <!-- Tree Visual Diagram -->
+          <div class="tree-visualizer-card">
+            <h3 class="info-card-title" style="margin-bottom: 0.5rem;"><i class="fas fa-project-diagram"></i> Decision Tree Hierarchy</h3>
+            <p style="font-size: 0.825rem; color: var(--text-secondary);">Top hierarchical branching nodes showing critical decision splits:</p>
+            
+            <div class="tree-flow-diagram">
+              <div class="tree-node-row">
+                <div class="tree-node root">
+                  <div class="tree-node-title">Root Split: Contract_Month-to-month</div>
+                  <div class="tree-node-metric mono">Threshold: &le; 0.5 (Gini: 0.389)</div>
+                </div>
+              </div>
+
+              <div class="tree-node-row">
+                <div class="tree-node high-risk">
+                  <div class="tree-node-title">Branch 1: Month-to-Month = YES</div>
+                  <div class="tree-node-metric mono">Next Split: tenure &le; 15.5 mos</div>
+                </div>
+                <div class="tree-node safe-leaf">
+                  <div class="tree-node-title">Branch 2: 1-Yr / 2-Yr Contract</div>
+                  <div class="tree-node-metric mono">Next Split: tenure &le; 24.5 mos</div>
+                </div>
+              </div>
+
+              <div class="tree-node-row">
+                <div class="tree-node high-risk">
+                  <div class="tree-node-title">Sub-node: Fiber Optic = YES</div>
+                  <div class="tree-node-metric mono" style="color: var(--danger);">Churn Risk = 71.2%</div>
+                </div>
+                <div class="tree-node safe-leaf">
+                  <div class="tree-node-title">Sub-node: Long Tenure &gt; 36m</div>
+                  <div class="tree-node-metric mono" style="color: var(--success);">Churn Risk = 3.4%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-interpretation" style="margin-top: 1rem;">
+              <strong>Tree Complexity Parameters:</strong> Criterion: Gini Impurity | Max Depth: 5 | Min Samples Leaf: 15 | Train/Test Split: 80/20 Stratified.
+            </div>
+          </div>
+
+          <!-- Business Friendly IF-THEN Rules Explorer -->
+          <div class="tree-visualizer-card">
+            <h3 class="info-card-title" style="margin-bottom: 0.5rem;"><i class="fas fa-code-branch"></i> Decision Rules Explorer</h3>
+            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Search and filter business rules derived from the trained Decision Tree model:</p>
+            
+            <div class="rules-search-bar">
+              <input type="text" id="rules-filter-input" placeholder="Search rules (e.g. Month-to-month, Fiber, Tenure)...">
+            </div>
+
+            <div class="rules-list" id="tree-rules-list">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 7: CUSTOMER PERSONA PROFILER
+           =================================================================== -->
+      <section id="personas" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-users-viewfinder"></i> Behavioral Segmentation</div>
+          <h2 class="section-title">Customer Persona Profiler</h2>
+          <p class="section-subtitle">Actionable customer archetypes derived from empirical Decision Tree segmentation, behavioral patterns, and attrition risk profiles.</p>
+        </div>
+
+        <div class="personas-grid">
+          
+          <!-- Persona 1: New Month-to-Month -->
+          <div class="persona-card" data-persona-id="A">
+            <span class="persona-badge badge-danger">Critical Risk (~68% - 82%)</span>
+            <h3 class="persona-name">1. New Month-to-Month</h3>
+            <div class="persona-tagline">High-Risk Early Onboarding Segment (24.6% of Cohort)</div>
+
+            <div class="persona-metrics-row">
+              <div><span class="persona-metric-label">Tenure:</span> <span class="persona-metric-val">1 - 12 Mo</span></div>
+              <div><span class="persona-metric-label">Avg Billed:</span> <span class="persona-metric-val">$66.40/mo</span></div>
+            </div>
+
+            <h4 class="persona-section-title">Characteristics</h4>
+            <ul class="persona-list">
+              <li>Month-to-month contract commitment</li>
+              <li>Short tenure (&le; 12 months)</li>
+              <li>Frequently pays via Electronic Check</li>
+              <li>Minimal or zero technical support add-ons</li>
+            </ul>
+
+            <h4 class="persona-section-title">Key Risk Indicators</h4>
+            <ul class="persona-list">
+              <li>High vulnerability to initial setup friction</li>
+              <li>Zero financial switching barrier to cancel</li>
+              <li>Unassisted resolution of early bandwidth issues</li>
+            </ul>
+
+            <div class="persona-action-box">
+              <strong>Recommended Action:</strong> Launch structured 30/60/90-day onboarding milestones. Offer 20% discount on 1-year contract conversion bundled with 3 months free Priority Tech Support.
+            </div>
+
+            <button class="btn-test-persona"><i class="fas fa-calculator"></i> Test in Predictor</button>
+          </div>
+
+          <!-- Persona 2: High-Charge Month-to-Month -->
+          <div class="persona-card" data-persona-id="B">
+            <span class="persona-badge badge-warning">Elevated Risk (~62% - 74%)</span>
+            <h3 class="persona-name">2. High-Charge Month-to-Month</h3>
+            <div class="persona-tagline">Price-Sensitive Premium Subscriber (18.3% of Cohort)</div>
+
+            <div class="persona-metrics-row">
+              <div><span class="persona-metric-label">Tenure:</span> <span class="persona-metric-val">6 - 24 Mo</span></div>
+              <div><span class="persona-metric-label">Avg Billed:</span> <span class="persona-metric-val">$88.90/mo</span></div>
+            </div>
+
+            <h4 class="persona-section-title">Characteristics</h4>
+            <ul class="persona-list">
+              <li>Month-to-month contract commitment</li>
+              <li>High recurring monthly charges ($75 - $118)</li>
+              <li>Fiber Optic + Multiple Streaming TV/Movie tiers</li>
+              <li>Moderate tenure with high expectations</li>
+            </ul>
+
+            <h4 class="persona-section-title">Key Risk Indicators</h4>
+            <ul class="persona-list">
+              <li>Bill-shock sensitivity without contract lock-in</li>
+              <li>High quality-of-service performance demands</li>
+              <li>Active comparison shopping against competitor deals</li>
+            </ul>
+
+            <div class="persona-action-box">
+              <strong>Recommended Action:</strong> Proactively review account value with multi-play bundle discounts. Route to dedicated VIP technical support, and offer a 12-month rate-lock guarantee on annual plans.
+            </div>
+
+            <button class="btn-test-persona"><i class="fas fa-calculator"></i> Test in Predictor</button>
+          </div>
+
+          <!-- Persona 3: Loyal Long-Term -->
+          <div class="persona-card" data-persona-id="C">
+            <span class="persona-badge badge-success">Minimal Risk (~3% - 8%)</span>
+            <h3 class="persona-name">3. Loyal Long-Term</h3>
+            <div class="persona-tagline">High-LTV Core Brand Advocate (32.4% of Cohort)</div>
+
+            <div class="persona-metrics-row">
+              <div><span class="persona-metric-label">Tenure:</span> <span class="persona-metric-val">36 - 72 Mo</span></div>
+              <div><span class="persona-metric-label">Avg Billed:</span> <span class="persona-metric-val">$61.20/mo</span></div>
+            </div>
+
+            <h4 class="persona-section-title">Characteristics</h4>
+            <ul class="persona-list">
+              <li>One-Year or Two-Year contract commitment</li>
+              <li>Long tenure (&gt; 36 months)</li>
+              <li>Automated payment via Bank Transfer or Card</li>
+              <li>Multiple active add-ons (Security & Backup)</li>
+            </ul>
+
+            <h4 class="persona-section-title">Key Risk Indicators</h4>
+            <ul class="persona-list">
+              <li>High product stickiness and habituated usage</li>
+              <li>High cumulative lifetime charges accumulated</li>
+              <li>Neglected when deals are marketed only to new users</li>
+            </ul>
+
+            <div class="persona-action-box">
+              <strong>Recommended Action:</strong> Enroll in Tenure Milestone Loyalty Rewards, offer free Wi-Fi 6 router hardware upgrades, and provide family plan add-on referral credits.
+            </div>
+
+            <button class="btn-test-persona"><i class="fas fa-calculator"></i> Test in Predictor</button>
+          </div>
+
+          <!-- Persona 4: Stable / Other -->
+          <div class="persona-card" data-persona-id="D">
+            <span class="persona-badge badge-info">Stable / Moderate (~18% - 25%)</span>
+            <h3 class="persona-name">4. Stable / Other</h3>
+            <div class="persona-tagline">Balanced Standard Subscriber (24.7% of Cohort)</div>
+
+            <div class="persona-metrics-row">
+              <div><span class="persona-metric-label">Tenure:</span> <span class="persona-metric-val">18 - 48 Mo</span></div>
+              <div><span class="persona-metric-label">Avg Billed:</span> <span class="persona-metric-val">$43.50/mo</span></div>
+            </div>
+
+            <h4 class="persona-section-title">Characteristics</h4>
+            <ul class="persona-list">
+              <li>1-Year contract or long-tenure DSL/Phone</li>
+              <li>Low to moderate monthly charges ($25 - $65)</li>
+              <li>Steady, predictable customer service interaction</li>
+              <li>Moderate overall tenure with steady payments</li>
+            </ul>
+
+            <h4 class="persona-section-title">Key Risk Indicators</h4>
+            <ul class="persona-list">
+              <li>Lower revenue per account compared to fiber users</li>
+              <li>Susceptible to competitor promotional broadband upgrades</li>
+              <li>Potential silent attrition if speeds become obsolete</li>
+            </ul>
+
+            <div class="persona-action-box">
+              <strong>Recommended Action:</strong> Target with cross-sell campaigns for Cyber Security and Cloud Backup suites. Offer free 30-day fiber speed upgrades with transition to annual plans.
+            </div>
+
+            <button class="btn-test-persona"><i class="fas fa-calculator"></i> Test in Predictor</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 8: CUSTOMER CHURN PREDICTOR
+           =================================================================== -->
+      <section id="predictor" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-calculator"></i> Real-Time Inference</div>
+          <h2 class="section-title">Customer Churn Predictor</h2>
+          <p class="section-subtitle">Interactive decision support tool evaluating all 19 customer features against the trained Decision Tree model to compute churn probability, detected persona, and retention playbooks.</p>
+        </div>
+
+        <div class="predictor-layout">
+          <!-- 19-Field Input Form -->
+          <div class="predictor-form-card">
+            <div class="preset-strip">
+              <span class="preset-label"><i class="fas fa-magic"></i> Quick-Load Customer Archetype Presets:</span>
+              <button class="preset-btn" data-preset="highRiskNew">🚨 New Month-to-Month Fiber User</button>
+              <button class="preset-btn" data-preset="highRiskSenior">⚠️ High-Charge Senior Citizen</button>
+              <button class="preset-btn" data-preset="loyalLongTerm">🛡️ Loyal 2-Year Contract Veteran</button>
+              <button class="preset-btn" data-preset="moderateStandard">⚖️ Moderate 1-Year Standard</button>
+            </div>
+
+            <form id="churn-predictor-form">
+              <!-- Demographic Group -->
+              <h4 class="persona-section-title" style="margin-bottom: 0.75rem;"><i class="fas fa-user"></i> 1. Demographics & Household</h4>
+              <div class="form-grid-3col">
+                <div class="form-group">
+                  <label for="input-gender">Gender</label>
+                  <select id="input-gender">
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-seniorcitizen">Senior Citizen (65+)</label>
+                  <select id="input-seniorcitizen">
+                    <option value="0">No (Under 65)</option>
+                    <option value="1">Yes (65 or Older)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-partner">Partner / Spouse</label>
+                  <select id="input-partner">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-dependents">Dependents / Children</label>
+                  <select id="input-dependents">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                  <label for="input-tenure">Tenure (Months in Service): <span id="val-tenure" class="mono" style="color: var(--text-highlight);">12 mo</span></label>
+                  <div class="range-wrap">
+                    <input type="range" id="input-tenure" min="1" max="72" value="12">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Telecom & Digital Services -->
+              <h4 class="persona-section-title" style="margin-bottom: 0.75rem;"><i class="fas fa-wifi"></i> 2. Subscribed Services & Add-ons</h4>
+              <div class="form-grid-3col">
+                <div class="form-group">
+                  <label for="input-phoneservice">Phone Service</label>
+                  <select id="input-phoneservice">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-multiplelines">Multiple Lines</label>
+                  <select id="input-multiplelines">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No phone service">No phone service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-internetservice">Internet Service</label>
+                  <select id="input-internetservice">
+                    <option value="Fiber optic">Fiber optic</option>
+                    <option value="DSL">DSL</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-onlinesecurity">Online Security</label>
+                  <select id="input-onlinesecurity">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-onlinebackup">Online Backup</label>
+                  <select id="input-onlinebackup">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-deviceprotection">Device Protection</label>
+                  <select id="input-deviceprotection">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-techsupport">Technical Support</label>
+                  <select id="input-techsupport">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-streamingtv">Streaming TV</label>
+                  <select id="input-streamingtv">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-streamingmovies">Streaming Movies</label>
+                  <select id="input-streamingmovies">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Contract & Billing -->
+              <h4 class="persona-section-title" style="margin-bottom: 0.75rem;"><i class="fas fa-file-invoice-dollar"></i> 3. Contract & Invoicing</h4>
+              <div class="form-grid-3col">
+                <div class="form-group">
+                  <label for="input-contract">Contract Term</label>
+                  <select id="input-contract">
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">One year</option>
+                    <option value="Two year">Two year</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-paperlessbilling">Paperless Billing</label>
+                  <select id="input-paperlessbilling">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-paymentmethod">Payment Method</label>
+                  <select id="input-paymentmethod">
+                    <option value="Electronic check">Electronic check</option>
+                    <option value="Mailed check">Mailed check</option>
+                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                    <option value="Credit card (automatic)">Credit card (automatic)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                  <label for="input-monthly">Monthly Charges: <span id="val-monthly" class="mono" style="color: var(--text-highlight);">$65.00</span></label>
+                  <div class="range-wrap">
+                    <input type="range" id="input-monthly" min="18" max="120" step="0.5" value="65">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-total">Total Lifetime Charges ($)</label>
+                  <input type="number" id="input-total" value="780" step="0.01">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-submit-prediction" class="btn-primary" style="flex: 1;">
+                  <i class="fas fa-bolt"></i> Predict Churn Risk
+                </button>
+                <button type="button" id="btn-reset-form" class="btn-outline">
+                  <i class="fas fa-redo"></i> Reset
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Prediction Result Output Card -->
+          <div id="prediction-results-card" class="results-card hidden">
+            <div class="results-header">
+              <span class="persona-section-title">Model Evaluation Output</span>
+              <span id="res-risk-badge" class="status-badge badge-danger">HIGH RISK</span>
+            </div>
+
+            <div id="res-verdict" class="res-verdict" style="color: var(--danger);">
+              CHURN RISK: LIKELY TO CANCEL
+            </div>
+
+            <div class="prob-meter-wrap">
+              <div id="res-prob-meter" class="prob-meter-bar" style="width: 78%; background-color: var(--danger);"></div>
+            </div>
+            <div id="res-prob-text" class="prob-text mono">78.4% Attrition Probability</div>
+
+            <!-- Detected Persona -->
+            <div class="persona-result-box">
+              <div class="persona-result-title">Detected Customer Persona</div>
+              <div id="res-persona-badge" class="persona-result-name">New Month-to-Month</div>
+              <div id="res-persona-desc" class="persona-result-desc">Short tenure customer on flexible contract vulnerable to early onboarding friction.</div>
+            </div>
+
+            <!-- Main Risk Drivers -->
+            <h4 class="persona-section-title">Main Risk Indicators</h4>
+            <div id="res-drivers-list" class="drivers-list">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Recommended Retention Action -->
+            <div class="recommendation-box">
+              <div class="recommendation-header">
+                <i class="fas fa-lightbulb"></i> Recommended Retention Action
+              </div>
+              <div id="res-recommendation" class="recommendation-content">
+                Immediate intervention required. Dispatch personalized 15% discount for upgrading to a 1-Year Contract, bundle 3 months complimentary Tech Support, and offer a $10 bill credit for switching to automated card payment.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 9: MODEL PERFORMANCE
+           =================================================================== -->
+      <section id="performance" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-bullseye"></i> Validation & Metrics</div>
+          <h2 class="section-title">Model Performance & Evaluation</h2>
+          <p class="section-subtitle">Rigorous statistical evaluation of the trained Decision Tree Classifier across test split (1,409 unseen test records).</p>
+        </div>
+
+        <!-- 5 Core Metrics Cards -->
+        <div class="metrics-summary-grid">
+          <div class="stat-card">
+            <div class="stat-header"><span>Accuracy</span><i class="fas fa-check-circle"></i></div>
+            <div class="stat-value mono" style="color: var(--success);">79.84%</div>
+            <div class="stat-subtext">Overall correct test classifications</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header"><span>Precision</span><i class="fas fa-crosshairs"></i></div>
+            <div class="stat-value mono" style="color: var(--text-highlight);">63.47%</div>
+            <div class="stat-subtext">True churners among positive calls</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header"><span>Recall (Sensitivity)</span><i class="fas fa-search-plus"></i></div>
+            <div class="stat-value mono" style="color: var(--warning);">56.68%</div>
+            <div class="stat-subtext">Identified churners out of all churners</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header"><span>F1-Score</span><i class="fas fa-balance-scale"></i></div>
+            <div class="stat-value mono" style="color: var(--secondary);">59.89%</div>
+            <div class="stat-subtext">Harmonic mean of precision & recall</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header"><span>ROC-AUC</span><i class="fas fa-chart-area"></i></div>
+            <div class="stat-value mono" style="color: var(--info);">0.8281</div>
+            <div class="stat-subtext">Area Under Receiver Operating Curve</div>
+          </div>
+        </div>
+
+        <div class="performance-layout">
+          <!-- Confusion Matrix Card -->
+          <div class="confusion-matrix-card">
+            <div class="info-card-header">
+              <div class="info-card-icon"><i class="fas fa-table-cells"></i></div>
+              <div>
+                <h3 class="info-card-title">Confusion Matrix (1,409 Test Sample)</h3>
+                <p style="font-size: 0.775rem; color: var(--text-muted);">Evaluated on 20% stratified test split</p>
+              </div>
+            </div>
+
+            <div class="cm-grid">
+              <div></div>
+              <div class="cm-label">Pred: Retained (No)</div>
+              <div class="cm-label">Pred: Churned (Yes)</div>
+
+              <div class="cm-label">Actual: Retained</div>
+              <div class="cm-cell tn">
+                <span class="cm-val mono">913</span>
+                <span class="cm-desc">True Negatives (TN)</span>
+              </div>
+              <div class="cm-cell fp">
+                <span class="cm-val mono" style="color: var(--warning);">122</span>
+                <span class="cm-desc">False Positives (FP)</span>
+              </div>
+
+              <div class="cm-label">Actual: Churned</div>
+              <div class="cm-cell fn">
+                <span class="cm-val mono" style="color: var(--danger);">162</span>
+                <span class="cm-desc">False Negatives (FN)</span>
+              </div>
+              <div class="cm-cell tp">
+                <span class="cm-val mono" style="color: var(--primary);">212</span>
+                <span class="cm-desc">True Positives (TP)</span>
+              </div>
+            </div>
+
+            <div class="chart-interpretation">
+              <strong>Evaluation Summary:</strong> The model correctly classifies 913 retained and 212 churned subscribers with an overall accuracy of 79.84%. Specificity on retained accounts reaches <strong>88.21%</strong>, minimizing costly false alarm retention offers.
+            </div>
+          </div>
+
+          <!-- ROC Curve -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">ROC Curve (AUC = 0.8281)</div>
+              <span class="chart-tag">Discriminative Power</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-roc"></canvas>
+            </div>
+            <div class="chart-interpretation">
+              <strong>ROC-AUC Interpretation:</strong> The Decision Tree achieves an AUC of <strong>0.8281</strong>, significantly outperforming a random classifier baseline (AUC = 0.50), demonstrating strong discriminative ranking capability across decision thresholds.
+            </div>
+          </div>
+        </div>
+
+        <!-- Hyperparameter Tuning Depth Chart -->
+        <div class="chart-card" style="margin-top: 1.5rem;">
+          <div class="chart-header">
+            <div class="chart-title">Hyperparameter Tuning: Decision Tree Depth vs Overfitting</div>
+            <span class="chart-tag">Model Regularization</span>
+          </div>
+          <div class="chart-body" style="height: 260px;">
+            <canvas id="chart-depth-tuning"></canvas>
+          </div>
+          <div class="chart-interpretation">
+            <strong>Optimal Depth Rationale:</strong> Training accuracy continues to rise up to 89.9% at Depth 10 due to memorization, while Test accuracy peaks at <strong>Depth 5 (79.84%)</strong> before degrading. Setting <code>max_depth=5</code> and <code>min_samples_leaf=15</code> prevents overfitting while preserving interpretability.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 10: BUSINESS RECOMMENDATIONS
+           =================================================================== -->
+      <section id="recommendations" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-lightbulb"></i> Strategic Action Matrix</div>
+          <h2 class="section-title">Business Recommendations</h2>
+          <p class="section-subtitle">14 targeted operational and commercial retention initiatives categorized across 4 core business pillars.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="rec-filter-strip">
+          <button class="rec-filter-btn active" data-pillar="All">All 14 Recommendations</button>
+          <button class="rec-filter-btn" data-pillar="Contract & Pricing Strategy">Contract & Pricing Strategy</button>
+          <button class="rec-filter-btn" data-pillar="Onboarding & Support Experience">Onboarding & Support Experience</button>
+          <button class="rec-filter-btn" data-pillar="Personalized Retention Operations">Personalized Retention Operations</button>
+          <button class="rec-filter-btn" data-pillar="Governance & Continuous Evaluation">Governance & Continuous Evaluation</button>
+        </div>
+
+        <div class="recommendations-grid" id="recommendations-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 11: CHURN RISK DASHBOARD
+           =================================================================== -->
+      <section id="risk-dashboard" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-filter"></i> Cohort Analytics</div>
+          <h2 class="section-title">Churn Risk Dashboard</h2>
+          <p class="section-subtitle">Multi-variable cohort analysis tool allowing real-time segmentation by contract, broadband tier, tenure, billing method, and monthly charges.</p>
+        </div>
+
+        <div class="risk-dashboard-layout">
+          <!-- Interactive Filter Panel -->
+          <div class="filter-panel">
+            <div class="filter-header">
+              <span class="filter-title"><i class="fas fa-sliders-h"></i> Cohort Filters</span>
+              <button id="btn-reset-filters" class="btn-link">Reset All</button>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-contract">Contract Term</label>
+              <select id="filter-contract">
+                <option value="All">All Contract Types</option>
+                <option value="Month-to-month">Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-internet">Internet Service</label>
+              <select id="filter-internet">
+                <option value="All">All Internet Types</option>
+                <option value="Fiber optic">Fiber optic</option>
+                <option value="DSL">DSL</option>
+                <option value="No">No Internet Service</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-payment">Payment Method</label>
+              <select id="filter-payment">
+                <option value="All">All Payment Methods</option>
+                <option value="Electronic check">Electronic check</option>
+                <option value="Mailed check">Mailed check</option>
+                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                <option value="Credit card (automatic)">Credit card (automatic)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-tenure-max">Max Customer Tenure: <span id="val-filter-tenure" class="mono" style="color: var(--text-highlight);">0 - 72 mo</span></label>
+              <div class="range-wrap">
+                <input type="range" id="filter-tenure-max" min="6" max="72" step="6" value="72">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-charge-max">Max Monthly Charges: <span id="val-filter-charge" class="mono" style="color: var(--text-highlight);">$0 - $120</span></label>
+              <div class="range-wrap">
+                <input type="range" id="filter-charge-max" min="30" max="120" step="5" value="120">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Cohort Output View -->
+          <div class="cohort-view">
+            <!-- Dynamic Stats Row -->
+            <div class="cohort-stats-row">
+              <div class="stat-card">
+                <div class="stat-header"><span>Matching Subscribers</span><i class="fas fa-users"></i></div>
+                <div id="cohort-count" class="stat-value mono">7,043</div>
+                <div class="stat-subtext">Active filter cohort count</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-header"><span>Cohort Churn Rate</span><i class="fas fa-percentage"></i></div>
+                <div id="cohort-churn-rate" class="stat-value mono" style="color: var(--danger);">26.5%</div>
+                <div class="stat-subtext">Calculated attrition incidence</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-header"><span>High-Risk Accounts</span><i class="fas fa-fire"></i></div>
+                <div id="cohort-high-risk" class="stat-value mono" style="color: var(--danger);">1,037</div>
+                <div class="stat-subtext">Priority intervention pool</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-header"><span>Low-Risk Accounts</span><i class="fas fa-shield-alt"></i></div>
+                <div id="cohort-low-risk" class="stat-value mono" style="color: var(--success);">3,033</div>
+                <div class="stat-subtext">Stable loyal core accounts</div>
+              </div>
+            </div>
+
+            <!-- Dynamic Risk Breakdown Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">Cohort Risk Level Distribution</div>
+                <span class="chart-tag">Dynamic Risk Breakdown</span>
+              </div>
+              <div class="chart-body" style="height: 220px;">
+                <canvas id="chart-cohort-risk"></canvas>
+              </div>
+            </div>
+
+            <!-- Dynamic Filtered Customer Records Table -->
+            <div class="table-card">
+              <div class="table-header-bar">
+                <h4 class="info-card-title" style="font-size: 0.95rem;">Cohort Sample Records</h4>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Real-time sample drill-down</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Customer ID</th>
+                      <th>Gender</th>
+                      <th>Senior</th>
+                      <th>Tenure</th>
+                      <th>Contract</th>
+                      <th>Internet</th>
+                      <th>Payment</th>
+                      <th>Monthly</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cohort-table-body">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 12: METHODOLOGY
+           =================================================================== -->
+      <section id="methodology" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-diagram-project"></i> End-to-End Roadmap</div>
+          <h2 class="section-title">Data Science Methodology</h2>
+          <p class="section-subtitle">12-step systematic Data Science and Machine Learning engineering lifecycle from business understanding to deployment.</p>
+        </div>
+
+        <div class="methodology-grid" id="methodology-timeline">
+          <!-- Dynamically populated 12 steps -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 13: PROJECT FINDINGS
+           =================================================================== -->
+      <section id="findings" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-clipboard-check"></i> Empirical Synthesis</div>
+          <h2 class="section-title">Project Findings</h2>
+          <p class="section-subtitle">Major quantitative discoveries, empirical churn patterns, and verified model insights from the 7,043 subscriber dataset.</p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--danger-light); color: var(--danger);"><i class="fas fa-exclamation-circle"></i></div>
+              <h3 class="info-card-title">1. Contract Lock-in is the #1 Retention Shield</h3>
+            </div>
+            <p>
+              Subscribers on <strong>Month-to-month contracts</strong> account for <strong>88.5%</strong> (1,655 of 1,869) of all churned customers, experiencing a 42.71% attrition rate compared to only 11.27% for 1-year and 2.83% for 2-year contracts.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--warning-light); color: var(--warning);"><i class="fas fa-hourglass-half"></i></div>
+              <h3 class="info-card-title">2. Year-1 Onboarding is the Critical Window</h3>
+            </div>
+            <p>
+              Over <strong>55.5% of total churn occurs within the first 12 months</strong> of tenure (47.44% first-year churn rate). Once a subscriber stays past 36 months, retention climbs drastically to over 83.2%.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--primary-light); color: var(--text-highlight);"><i class="fas fa-wifi"></i></div>
+              <h3 class="info-card-title">3. Fiber Optic Requires Support Bundling</h3>
+            </div>
+            <p>
+              Fiber optic users churn at <strong>41.89%</strong> (vs 18.96% for DSL). However, adding <strong>Technical Support</strong> and <strong>Online Security</strong> slashes fiber churn down to 15.17%, proving that high-speed broadband requires active support buffering.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--success-light); color: var(--success);"><i class="fas fa-credit-card"></i></div>
+              <h3 class="info-card-title">4. Automated Billing Cuts Churn by 65%</h3>
+            </div>
+            <p>
+              Manual Electronic Check payment is associated with <strong>45.29% churn</strong>. Transitioning customers to automated card or bank payments drops attrition to <strong>15.24%</strong> by eliminating recurring payment reconsideration friction.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--secondary); color: #fff;"><i class="fas fa-sitemap"></i></div>
+              <h3 class="info-card-title">5. White-Box Decision Tree Transparency</h3>
+            </div>
+            <p>
+              The trained Decision Tree Classifier achieves <strong>79.84% accuracy</strong> and <strong>0.8281 ROC-AUC</strong>, proving that high interpretability and transparent rule extraction can be achieved without sacrificing predictive power.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" style="background-color: var(--info); color: #fff;"><i class="fas fa-users-viewfinder"></i></div>
+              <h3 class="info-card-title">6. Persona-Driven Retention Maximizes ROI</h3>
+            </div>
+            <p>
+              Targeting distinct customer archetypes (e.g. <em>New Month-to-Month</em> with contract discounts and <em>High-Charge</em> with bundled perks) delivers higher retention ROI than blunt, unsegmented promotional spending.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 14: CONCLUSION
+           =================================================================== -->
+      <section id="conclusion" class="page-section">
+        <div class="section-header">
+          <div class="section-tag"><i class="fas fa-flag-checkered"></i> Strategic Synthesis</div>
+          <h2 class="section-title">Conclusion</h2>
+          <p class="section-subtitle">How interpretable machine learning and persona profiling empower telecom organizations to transition from reactive firefighting to proactive customer retention.</p>
+        </div>
+
+        <div class="hero-card" style="background: linear-gradient(135deg, rgba(19, 28, 49, 0.95), rgba(14, 21, 38, 0.98));">
+          <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem;">
+            Transforming Telecom Churn Management through Explainable AI
+          </h3>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem;">
+            Customer churn remains one of the most significant threats to profitability in the subscription telecommunications sector. This academic Data Science case study demonstrates that customer attrition is not random; rather, it follows identifiable behavioral pathways driven primarily by contract flexibility, early onboarding friction, pricing thresholds, and support availability.
+          </p>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+            By integrating an <strong>interpretable Decision Tree Classifier (79.84% accuracy, 0.8281 ROC-AUC)</strong> with <strong>4 actionable behavioral personas</strong>, telecom operators gain the dual advantage of high predictive accuracy and complete algorithmic transparency. Frontline agents and commercial leaders can understand exactly <em>why</em> a subscriber is flagged as at-risk and apply pre-approved, persona-specific retention playbooks before the customer initiates cancellation.
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <button class="btn-primary quick-cta" data-target="predictor">
+              <i class="fas fa-calculator"></i> Launch Churn Predictor
+            </button>
+            <button class="btn-outline quick-cta" data-target="home">
+              <i class="fas fa-arrow-up"></i> Return to Top
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.content-wrapper -->
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-title">Telecom Churn Driver Discovery & Persona Profiler</div>
+        <div class="footer-sub">Academic Data Science & Machine Learning Case Study Platform</div>
+        <div class="footer-note">
+          Based on the IBM Telco Customer Churn Benchmark Dataset (7,043 Records) | Supervised Decision Tree Classifier
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- Core Scripts -->
+<script src="js/data.js"></script>
+<script src="js/ml_engine.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
